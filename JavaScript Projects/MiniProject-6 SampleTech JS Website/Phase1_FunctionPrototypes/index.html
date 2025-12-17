@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration Form</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: row;
+        min-height: 100vh;
+        background-color: #b0bec5;
+      }
+
+      /* Left side logo */
+      .left-logo {
+        flex: 1;
+        background: url("./images/Sampletechlogo.png") no-repeat center center;
+        background-size: contain;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 250px;
+        padding: 20px;
+      }
+
+      /* Right side form */
+      .right-form {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 50px;
+      }
+
+      .form-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+        width: 350px;
+        max-width: 90%;
+      }
+
+      .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+        text-decoration: underline;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      .error {
+        color: red;
+        font-size: 13px;
+      }
+
+      .success {
+        color: green;
+        font-size: 14px;
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0056b3;
+      }
+
+      /* Responsive for tablets */
+      @media screen and (max-width: 768px) {
+        body {
+          flex-direction: column;
+          align-items: center;
+          justify-content: flex-start;
+          padding: 0;
+        }
+
+        .left-logo {
+          width: 150px;
+          height: 150px;
+          margin: 20px 0 10px 0; /* small gap only */
+          background-position: center;
+        }
+
+        .right-form {
+          width: 100%;
+          padding: 10px 20px;
+          justify-content: center;
+        }
+
+        .form-container {
+          margin-top: 0; /* remove big gap */
+        }
+      }
+
+      /* Responsive for mobile */
+      @media screen and (max-width: 480px) {
+        .left-logo {
+          width: 120px;
+          height: 120px;
+          margin: 15px 0 10px 0;
+        }
+
+        .form-container {
+          width: 100%;
+          padding: 20px;
+        }
+
+        button {
+          font-size: 14px;
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left-logo"></div>
+    <div class="right-form">
+      <div class="form-container">
+        <h2>Heyy!! Register Here</h2>
+        <form id="registrationForm">
+          <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" />
+            <div id="nameError" class="error"></div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="text" id="email" placeholder="Enter your email" />
+            <div id="emailError" class="error"></div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password:</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+            />
+            <div id="passwordError" class="error"></div>
+          </div>
+          <button type="submit">Register</button>
+          <div id="successMessage" class="success"></div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function Validator(form) {
+        this.form = form;
+      }
+
+      Validator.prototype.validateName = function () {
+        let name = document.getElementById("name").value.trim();
+        let error = document.getElementById("nameError");
+        if (name.length < 3) {
+          error.textContent = "Name must be at least 3 characters long.";
+          return false;
+        }
+        error.textContent = "";
+        return true;
+      };
+
+      Validator.prototype.validateEmail = function () {
+        let email = document.getElementById("email").value.trim();
+        let error = document.getElementById("emailError");
+        let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!pattern.test(email)) {
+          error.textContent = "Please enter a valid email address.";
+          return false;
+        }
+        error.textContent = "";
+        return true;
+      };
+
+      Validator.prototype.validatePassword = function () {
+        let password = document.getElementById("password").value.trim();
+        let error = document.getElementById("passwordError");
+        if (password.length < 6) {
+          error.textContent = "Password must be at least 6 characters long.";
+          return false;
+        }
+        error.textContent = "";
+        return true;
+      };
+
+      Validator.prototype.validateForm = function () {
+        return (
+          this.validateName() && this.validateEmail() && this.validatePassword()
+        );
+      };
+
+      const form = document.getElementById("registrationForm");
+      const validator = new Validator(form);
+
+      document
+        .getElementById("name")
+        .addEventListener("input", () => validator.validateName());
+      document
+        .getElementById("email")
+        .addEventListener("input", () => validator.validateEmail());
+      document
+        .getElementById("password")
+        .addEventListener("input", () => validator.validatePassword());
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (validator.validateForm()) {
+          let name = document.getElementById("name").value.trim();
+          let email = document.getElementById("email").value.trim();
+          let password = document.getElementById("password").value.trim();
+
+          document.getElementById("successMessage").textContent =
+            "Registration Successful!";
+          console.log("Registered Data:", { name, email, password });
+          form.reset();
+        } else {
+          document.getElementById("successMessage").textContent = "";
+        }
+      });
+    </script>
+  </body>
+</html>

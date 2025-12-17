@@ -1,0 +1,82 @@
+body {
+  background: linear-gradient(to right, #83a4d4, #b6fbff);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.App {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.weather-app {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 30px;
+  width: 350px;
+  text-align: center;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 70%;
+}
+
+.search-bar button {
+  padding: 10px 15px;
+  margin-left: 5px;
+  border: none;
+  background-color: #0077ff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.weather-card img {
+  width: 100px;
+  margin: 10px auto;
+}
+
+.weather-card h1 {
+  margin: 5px 0;
+  font-size: 40px;
+}
+
+.forecast-container {
+  margin-top: 20px;
+}
+
+.forecast-grid {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.forecast-card {
+  background: #f2f8ff;
+  border-radius: 10px;
+  padding: 10px;
+  width: 70px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.forecast-icon {
+  width: 40px;
+  margin: 5px auto;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}

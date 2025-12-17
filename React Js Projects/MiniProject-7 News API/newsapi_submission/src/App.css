@@ -1,0 +1,17 @@
+.App {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+.navbar-brand-left {
+  text-align: left;
+  font-size: 36px;
+  font-weight: bold;
+  display: block;
+  margin-left: 0;
+  color: #4aaf68;
+}

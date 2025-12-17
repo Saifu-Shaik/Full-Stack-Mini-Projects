@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shaik Saifuddin - Resume</title>
+
+    <!-- Internal CSS -->
+    <style>
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+        --accent-color: #0077ff;
+      }
+
+      .dark-theme {
+        --bg-color: #121212;
+        --text-color: #ffffff;
+        --accent-color: #ffcc00;
+      }
+
+      body {
+        background: var(--bg-color);
+        color: var(--text-color);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        transition: all 0.3s ease;
+      }
+
+      /* Outer Table */
+      table.outer {
+        width: 90%;
+        margin: 20px auto;
+        border: 2px solid var(--accent-color);
+        border-collapse: collapse;
+        background: var(--bg-color);
+      }
+
+      table.outer td {
+        border: 1px solid var(--accent-color);
+        padding: 20px;
+      }
+
+      h1,
+      h2 {
+        color: var(--accent-color);
+        margin-top: 0;
+      }
+
+      /* Theme Toggle Button */
+      button {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      /* Skills List */
+      #skills ul {
+        list-style: none;
+        padding: 0;
+      }
+      #skills li {
+        background: var(--accent-color);
+        color: white;
+        margin: 5px 0;
+        padding: 8px;
+        border-radius: 5px;
+        transition: transform 0.2s;
+      }
+      #skills li:hover {
+        transform: scale(1.05);
+      }
+
+      /* Project Cards */
+      .project-card {
+        padding: 15px;
+        margin: 10px 0;
+        border: 1px solid var(--accent-color);
+        border-radius: 8px;
+        transition: transform 0.3s, background 0.3s;
+      }
+      .project-card:hover {
+        transform: scale(1.05);
+        background: var(--accent-color);
+        color: #fff;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      /* Certifications Section */
+      #certifications h2 {
+        color: var(--accent-color);
+        margin-bottom: 10px;
+      }
+
+      .cert-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .cert-list li {
+        padding: 10px;
+        margin: 6px 0;
+        border-left: 4px solid var(--accent-color);
+        background: rgba(0, 119, 255, 0.1); /* light blue shade */
+        border-radius: 5px;
+        transition: transform 0.2s, background 0.3s;
+      }
+
+      .dark-theme .cert-list li {
+        background: rgba(255, 204, 0, 0.1); /* gold shade for dark mode */
+      }
+
+      .cert-list li:hover {
+        transform: translateX(5px);
+        background: var(--accent-color);
+        color: white;
+      }
+
+      a:link {
+        color: #00bfff; /* Normal link color */
+        text-decoration: none;
+      }
+
+      a:visited {
+        color: #00bfff; /* Same as normal link color */
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: yellow; /* Hover color */
+        text-decoration: underline;
+      }
+
+      a:active {
+        color: orange; /* When clicked */
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        table.outer {
+          width: 100%;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body class="light-theme">
+    <!-- Theme Toggle -->
+    <button id="theme-toggle">🌙 Dark Mode</button>
+
+    <!-- Outer Table -->
+    <table class="outer">
+      <tr>
+        <td>
+          <!-- Header -->
+          <header>
+            <h1>Saifuddin Shaik</h1>
+            <p>
+              AI & Data Science Student | Tech Explorer | Python | Java | Cloud
+              Computing | AWS Certified
+            </p>
+          </header>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- About -->
+          <section id="about">
+            <h2>About Me</h2>
+            <p>
+              A Final year student specializing in Artificial Intelligence and
+              Data Science, passionate about solving real-world problems with
+              data-driven solutions. I have experience in Machine Learning,
+              Python, and Data Analytics and enjoy building AI models and
+              working with data. Currently, I am looking for opportunities to
+              apply my skills and learn from industry professionals.Let's
+              Connect!
+            </p>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Skills -->
+          <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+              <li>HTML / CSS</li>
+              <li>Python & Data Science</li>
+              <li>Spring Rest And Spring Data JPA</li>
+              <li>Amazon Web Services</li>
+            </ul>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Experience -->
+          <section id="experience">
+            <h2>Experience</h2>
+            <div class="job">
+              <h3>Smart India Hackathon</h3>
+              <p>
+                I have Participated in Smart India Hackathon Conducted By The
+                Government of India.And Participated in many Hackathons
+                Conducted By our College.
+              </p>
+            </div>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Education -->
+          <section id="education">
+            <h2>Education</h2>
+            <p>B.Tech in AI & DS - Graduating 2026</p>
+            <p>Intermediate -MPC</p>
+            <p>SSC Completed</p>
+            <p>Internshala Trainings- Programming With Python Certification</p>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Portfolio -->
+          <section id="portfolio">
+            <h2>Projects</h2>
+            <div class="project-card">
+              <a href="../Documents/Smart India Project.pdf" target="_blank"
+                >Safety Analytics-Protecting Women></a
+              >
+            </div>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Certifications -->
+          <section id="certifications">
+            <h2>Certifications</h2>
+            <ul class="cert-list">
+              <li>
+                <a href="../Documents/Spring Data.png" target="_blank">
+                  >Spring Data JPA - Infosys</a
+                >
+              </li>
+              <li>
+                <a
+                  href="../Documents/Python For Data Science.png"
+                  target="_blank"
+                >
+                  >Python For Data Science - NPTEL</a
+                >
+              </li>
+              <li>
+                <a href="../Documents/Spring REST.png" target="_blank">
+                  >Spring REST - Infosys</a
+                >
+              </li>
+              <li>
+                <a href="../Documents/AWS Certification.png" target="_blank"
+                  >AWS Academy Graduate - AWS Academy Cloud Foundations</a
+                >
+              </li>
+            </ul>
+          </section>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <!-- Footer -->
+          <footer>
+            <p>
+              Connect With Me:
+              <a
+                href="https://www.linkedin.com/in/saifuddin-shaik-9b539b248/"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="https://github.com/saifuuuu123" target="_blank"
+                >GitHub</a
+              >
+            </p>
+          </footer>
+        </td>
+      </tr>
+    </table>
+
+    <!-- JavaScript for Theme Toggle -->
+    <script>
+      const toggle = document.getElementById("theme-toggle");
+      const body = document.body;
+
+      toggle.addEventListener("click", () => {
+        body.classList.toggle("dark-theme");
+        body.classList.toggle("light-theme");
+        toggle.textContent = body.classList.contains("dark-theme")
+          ? "🌞 Light Mode"
+          : "🌙 Dark Mode";
+      });
+    </script>
+  </body>
+</html>
